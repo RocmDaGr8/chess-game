@@ -318,7 +318,7 @@ function newGame() {
   captW        = [];
   captB        = [];
   gameOver     = false;
-  flipped      = typeof flipped !== 'undefined' ? flipped : false;
+  flipped      = botMode ? (humanColor === 'b') : (typeof flipped !== 'undefined' ? flipped : false);
   pendingPromo = null;
   lastMove     = null;
   document.getElementById('thinking-msg').textContent = '';
@@ -643,7 +643,7 @@ function render() {
         sq.appendChild(span);
       }
 
-      sq.addEventListener('click', ()=>onSquareClich(r,f));
+      sq.addEventListener('click', ()=>onSquareClick(r,f));
       boardEl.appendChild(sq);
     }
   }
